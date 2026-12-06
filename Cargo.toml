@@ -1,0 +1,22 @@
+[package]
+name = "window-disk-manager"
+version = "0.1.0"
+edition = "2024"
+description = "See what fills your Windows drives and clean it up safely, with an optional local AI helper"
+license = "MIT"
+repository = "https://github.com/chhorponnsovan/WindowDiskManager"
+
+[dependencies]
+eframe = { version = "0.38.0", default-features = false, features = ["default_fonts", "glow", "accesskit"] }
+egui_extras = "0.38.0"
+rfd = "0.18.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+# Only talks to the local Ollama server over plain http, so no TLS stack is needed.
+ureq = { version = "3.6.0", default-features = false }
+windows-sys = { version = "0.101.0", features = ["Win32_Foundation", "Win32_UI_Shell", "Win32_Storage_FileSystem", "Win32_System_SystemInformation", "Win32_System_Threading"] }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+strip = true
